@@ -4,7 +4,7 @@ using System.Text;
 
 namespace App
 {
-    internal class ATM
+    public class ATM
     {
         public string ATM_name { get; set; } = string.Empty;
     }

@@ -4,8 +4,9 @@ using System.Text;
 
 namespace App
 {
-    internal class Month
+    public class Month
     {
+        public int ID { get; set; }
         public string Months { get; set; } = string.Empty;
     }
 }

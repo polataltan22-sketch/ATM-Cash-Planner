@@ -4,8 +4,8 @@ using System.Text;
 
 namespace App
 {
-    internal class Days
+    public class Days
     {
-        public string Day { get; set; } = string.Empty;
+        public int Day { get; set; }
     }
 }

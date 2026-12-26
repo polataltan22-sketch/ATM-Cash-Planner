@@ -35,15 +35,27 @@
             comboBox1 = new ComboBox();
             comboBox2 = new ComboBox();
             comboBox3 = new ComboBox();
+            label4 = new Label();
+            label5 = new Label();
+            pictureBox1 = new PictureBox();
+            pictureBox2 = new PictureBox();
+            label6 = new Label();
+            foreDate = new Label();
+            label8 = new Label();
+            ATMName = new Label();
+            label7 = new Label();
+            cash = new Label();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.BackColor = SystemColors.ActiveCaptionText;
+            label1.BackColor = SystemColors.ActiveCaption;
             label1.Font = new Font("Sans Serif Collection", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 162);
             label1.ForeColor = SystemColors.Control;
-            label1.Location = new Point(39, 208);
+            label1.Location = new Point(38, 297);
             label1.Name = "label1";
             label1.Size = new Size(156, 81);
             label1.TabIndex = 0;
@@ -52,10 +64,10 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.BackColor = SystemColors.ActiveCaptionText;
+            label2.BackColor = SystemColors.ActiveCaption;
             label2.Font = new Font("Sans Serif Collection", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 162);
             label2.ForeColor = SystemColors.Control;
-            label2.Location = new Point(379, 208);
+            label2.Location = new Point(378, 297);
             label2.Name = "label2";
             label2.Size = new Size(111, 81);
             label2.TabIndex = 0;
@@ -64,10 +76,10 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.BackColor = SystemColors.ActiveCaptionText;
+            label3.BackColor = SystemColors.ActiveCaption;
             label3.Font = new Font("Sans Serif Collection", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 162);
             label3.ForeColor = SystemColors.Control;
-            label3.Location = new Point(719, 208);
+            label3.Location = new Point(718, 297);
             label3.Name = "label3";
             label3.Size = new Size(78, 81);
             label3.TabIndex = 0;
@@ -78,7 +90,7 @@
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.FormattingEnabled = true;
             comboBox1.IntegralHeight = false;
-            comboBox1.Location = new Point(25, 267);
+            comboBox1.Location = new Point(24, 356);
             comboBox1.MaxDropDownItems = 12;
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(182, 33);
@@ -88,34 +100,173 @@
             // 
             comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(343, 267);
+            comboBox2.Location = new Point(342, 356);
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(182, 33);
             comboBox2.TabIndex = 1;
+            comboBox2.SelectedIndexChanged += comboBox2_SelectedIndexChanged;
             // 
             // comboBox3
             // 
             comboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox3.FormattingEnabled = true;
             comboBox3.IntegralHeight = false;
-            comboBox3.Location = new Point(670, 267);
+            comboBox3.Location = new Point(669, 356);
             comboBox3.MaxDropDownItems = 12;
             comboBox3.Name = "comboBox3";
             comboBox3.Size = new Size(182, 33);
             comboBox3.TabIndex = 1;
             // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.BackColor = Color.Transparent;
+            label4.Font = new Font("SimSun-ExtB", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label4.ForeColor = SystemColors.Control;
+            label4.Image = (Image)resources.GetObject("label4.Image");
+            label4.Location = new Point(115, 52);
+            label4.Name = "label4";
+            label4.Size = new Size(644, 48);
+            label4.TabIndex = 0;
+            label4.Text = "ATM Cash Forecast for 1999";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.BackColor = Color.Transparent;
+            label5.Font = new Font("SimSun-ExtB", 12F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label5.ForeColor = SystemColors.Control;
+            label5.Image = (Image)resources.GetObject("label5.Image");
+            label5.Location = new Point(162, 175);
+            label5.Name = "label5";
+            label5.Size = new Size(535, 24);
+            label5.TabIndex = 0;
+            label5.Text = "Estimated from 1996–1998 data (NN5, UK ATMs)";
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
+            pictureBox1.BackgroundImageLayout = ImageLayout.None;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(-98, -4);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(1006, 298);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 2;
+            pictureBox1.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.BackColor = Color.Transparent;
+            pictureBox2.BackgroundImage = (Image)resources.GetObject("pictureBox2.BackgroundImage");
+            pictureBox2.BackgroundImageLayout = ImageLayout.None;
+            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+            pictureBox2.Location = new Point(-165, 693);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(1121, 439);
+            pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox2.TabIndex = 2;
+            pictureBox2.TabStop = false;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.BackColor = Color.Transparent;
+            label6.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label6.ForeColor = SystemColors.Control;
+            label6.Image = (Image)resources.GetObject("label6.Image");
+            label6.Location = new Point(52, 760);
+            label6.Name = "label6";
+            label6.Size = new Size(463, 33);
+            label6.TabIndex = 0;
+            label6.Text = "Cash Forecast for This Date:";
+            // 
+            // foreDate
+            // 
+            foreDate.AutoSize = true;
+            foreDate.BackColor = Color.Transparent;
+            foreDate.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            foreDate.ForeColor = SystemColors.Control;
+            foreDate.Image = (Image)resources.GetObject("foreDate.Image");
+            foreDate.Location = new Point(521, 760);
+            foreDate.Name = "foreDate";
+            foreDate.Size = new Size(0, 33);
+            foreDate.TabIndex = 0;
+            foreDate.TextChanged += label7_TextChanged;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.BackColor = Color.Transparent;
+            label8.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label8.ForeColor = SystemColors.Control;
+            label8.Image = (Image)resources.GetObject("label8.Image");
+            label8.Location = new Point(52, 834);
+            label8.Name = "label8";
+            label8.Size = new Size(271, 33);
+            label8.TabIndex = 0;
+            label8.Text = "Choosen Machine:";
+            // 
+            // ATMName
+            // 
+            ATMName.AutoSize = true;
+            ATMName.BackColor = Color.Transparent;
+            ATMName.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            ATMName.ForeColor = SystemColors.Control;
+            ATMName.Image = (Image)resources.GetObject("ATMName.Image");
+            ATMName.Location = new Point(329, 834);
+            ATMName.Name = "ATMName";
+            ATMName.Size = new Size(0, 33);
+            ATMName.TabIndex = 0;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.BackColor = Color.Transparent;
+            label7.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label7.ForeColor = SystemColors.Control;
+            label7.Image = (Image)resources.GetObject("label7.Image");
+            label7.Location = new Point(52, 972);
+            label7.Name = "label7";
+            label7.Size = new Size(367, 33);
+            label7.TabIndex = 0;
+            label7.Text = "Predicted Cash Amount:";
+            // 
+            // cash
+            // 
+            cash.AutoSize = true;
+            cash.BackColor = Color.Transparent;
+            cash.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cash.ForeColor = SystemColors.Control;
+            cash.Image = (Image)resources.GetObject("cash.Image");
+            cash.Location = new Point(425, 972);
+            cash.Name = "cash";
+            cash.Size = new Size(0, 33);
+            cash.TabIndex = 0;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaptionText;
+            BackColor = SystemColors.ActiveCaption;
             ClientSize = new Size(878, 1144);
             Controls.Add(comboBox3);
             Controls.Add(comboBox2);
             Controls.Add(comboBox1);
             Controls.Add(label3);
-            Controls.Add(label2);
+            Controls.Add(label5);
             Controls.Add(label1);
+            Controls.Add(label2);
+            Controls.Add(foreDate);
+            Controls.Add(ATMName);
+            Controls.Add(label8);
+            Controls.Add(cash);
+            Controls.Add(label7);
+            Controls.Add(label6);
+            Controls.Add(label4);
+            Controls.Add(pictureBox2);
+            Controls.Add(pictureBox1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             MaximumSize = new Size(900, 1200);
@@ -124,6 +275,8 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "ATM Cash Planner";
             Load += Form1_Load;
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -136,5 +289,15 @@
         private ComboBox comboBox1;
         private ComboBox comboBox2;
         private ComboBox comboBox3;
+        private Label label4;
+        private Label label5;
+        private PictureBox pictureBox1;
+        private PictureBox pictureBox2;
+        private Label label6;
+        private Label foreDate;
+        private Label label8;
+        private Label ATMName;
+        private Label label7;
+        private Label cash;
     }
 }

@@ -14,13 +14,13 @@ namespace App
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            setMonths();
             setATM();
             setDays();
+            setMonths();
         }
         public void setATM()
         {
-            for (int i = 0; i <= 111; i++)
+            for (int i = 1; i <= 111; i++)
             {
                 if (i == 47 || i == 50 || i == 79)
                 {
@@ -28,7 +28,7 @@ namespace App
                 }
                 else
                 {
-                    machine.Add(new ATM { ATM_name = $"T {i}" });
+                    machine.Add(new ATM { ATM_name = $"T{i}" });
                 }
             }
             foreach (ATM m in machine)
@@ -64,21 +64,40 @@ namespace App
             {
                 day.Add(new Days { Day = i });
             }
-            foreach(Days d in day)
+            foreach (Days d in day)
             {
                 comboBox3.Items.Add(d.Day);
             }
             comboBox3.SelectedIndex = 0;
         }
-        public void exceptionalMonthsCheck(int id)
+        public void updateDays()
         {
-            foreach (Month m in month)
+            int count = 31;
+            int m = comboBox2.SelectedIndex;
+
+            if (m == 3 || m == 5 || m == 8 || m == 10)
+                count = 30;
+            else if (m == 1)
+                count = 28;
+
+            comboBox3.Items.Clear();
+
+            foreach (Days d in day)
             {
-                if (m.ID == 3 || m.ID == 5 || m.ID == 8 || m.ID == 10)
-                {
-                    
-                }
+                if (d.Day <= count)
+                    comboBox3.Items.Add(d.Day);
             }
+            comboBox3.SelectedIndex = 0;
+        }
+
+        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            updateDays();
+        }
+
+        private void label7_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

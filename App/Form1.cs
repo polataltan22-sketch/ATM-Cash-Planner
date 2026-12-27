@@ -116,20 +116,20 @@ namespace App
 
             if (m < 9 && d > 9)
                 foreDate.Text = $"{d + 1}/0{m + 1}/1999";
-            else if(m < 9 && d < 9)
+            else if (m < 9 && d < 9)
                 foreDate.Text = $"0{d + 1}/0{m + 1}/1999";
-            else if(d < 9 && m > 9)
+            else if (d < 9 && m > 9)
                 foreDate.Text = $"0{d + 1}/{m + 1}/1999";
             else
                 foreDate.Text = $"{d + 1}/{m + 1}/1999";
 
-            foreach(ATM atm in machine)
+            foreach (ATM atm in machine)
             {
                 if (atm.ATM_ID == a)
                 {
-                   ATMName.Text = $"{atm.ATM_name}";
+                    ATMName.Text = $"{atm.ATM_name}";
                 }
-                    
+
             }
         }
 
@@ -138,6 +138,11 @@ namespace App
             foreDate.Text = "";
             ATMName.Text = "";
             cash.Text = "";
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

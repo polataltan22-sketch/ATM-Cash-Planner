@@ -205,7 +205,6 @@
             foreDate.Name = "foreDate";
             foreDate.Size = new Size(0, 33);
             foreDate.TabIndex = 0;
-            foreDate.TextChanged += label7_TextChanged;
             // 
             // label8
             // 
@@ -325,7 +324,7 @@
             dbbutton.Name = "dbbutton";
             dbbutton.Size = new Size(413, 34);
             dbbutton.TabIndex = 3;
-            dbbutton.Text = "Save Result To Database";
+            dbbutton.Text = "Save the Result to Database";
             dbbutton.UseVisualStyleBackColor = true;
             dbbutton.Click += dbbutton_Click;
             // 
@@ -353,7 +352,7 @@
             label13.Name = "label13";
             label13.Size = new Size(399, 33);
             label13.TabIndex = 0;
-            label13.Text = "Recommended Load (+%10):";
+            label13.Text = "Recommended Load (+10%):";
             // 
             // load
             // 
@@ -385,7 +384,7 @@
             units.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
             units.ForeColor = SystemColors.Control;
             units.Image = (Image)resources.GetObject("units.Image");
-            units.Location = new Point(514, 1130);
+            units.Location = new Point(488, 1130);
             units.Name = "units";
             units.Size = new Size(0, 33);
             units.TabIndex = 0;
@@ -397,7 +396,7 @@
             units2.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
             units2.ForeColor = SystemColors.Control;
             units2.Image = (Image)resources.GetObject("units2.Image");
-            units2.Location = new Point(578, 1186);
+            units2.Location = new Point(551, 1186);
             units2.Name = "units2";
             units2.Size = new Size(0, 33);
             units2.TabIndex = 0;

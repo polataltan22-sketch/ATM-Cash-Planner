@@ -104,11 +104,6 @@ namespace App
             updateDays();
         }
 
-        private void label7_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void button1_Click(object sender, EventArgs e)
         {
             int d = comboBox3.SelectedIndex;
@@ -185,10 +180,17 @@ namespace App
             {
                 forecast.saveForecast(ATMName.Text.Trim(),foreDate.Text.Trim(), 
                     decimal.Parse(cash.Text.Trim()), decimal.Parse(load.Text.Trim()));
+                MessageBox.Show("Successfull.", "Info");
+                clear();
+            }
+            catch (SqlException ex) when (ex.Number == 2627)
+            {
+                MessageBox.Show("This forecast is already saved.", "ERROR",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (SqlException ex)
             {
-                MessageBox.Show("Failed to save: "+ex.Message,"Error",
+                MessageBox.Show("Failed to save: " + ex.Message, "ERROR",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -207,7 +209,7 @@ namespace App
                 f.MaximizeBox = false;
                 f.MinimizeBox = false;
                 f.ShowInTaskbar = false;
-                f.Font = new Font("SimSun-ExtB", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+                f.Font = new Font("SimSun-ExtB", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
 
                 DataGridView grid = new DataGridView();
                 grid.Dock = DockStyle.Fill;

@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "kZsZlS6UChU=",
+  "dgSpecHash": "5pCNXSIZyWQ=",
   "success": true,
   "projectFilePath": "C:\\Users\\Polat Altan\\Documents\\GitHub\\ATM Cash Planner\\App\\App.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Polat Altan\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.15\\microsoft.bcl.cryptography.10.0.15.nupkg.sha512",
+    "C:\\Users\\Polat Altan\\.nuget\\packages\\microsoft.bcl.cryptography\\11.0.1\\microsoft.bcl.cryptography.11.0.1.nupkg.sha512",
     "C:\\Users\\Polat Altan\\.nuget\\packages\\microsoft.data.sqlclient\\8.0.0\\microsoft.data.sqlclient.8.0.0.nupkg.sha512",
     "C:\\Users\\Polat Altan\\.nuget\\packages\\microsoft.data.sqlclient.extensions.abstractions\\8.0.0\\microsoft.data.sqlclient.extensions.abstractions.8.0.0.nupkg.sha512",
     "C:\\Users\\Polat Altan\\.nuget\\packages\\microsoft.data.sqlclient.internal.logging\\8.0.0\\microsoft.data.sqlclient.internal.logging.8.0.0.nupkg.sha512",
@@ -13,18 +13,5 @@
     "C:\\Users\\Polat Altan\\.nuget\\packages\\microsoft.sqlserver.server\\1.0.0\\microsoft.sqlserver.server.1.0.0.nupkg.sha512",
     "C:\\Users\\Polat Altan\\.nuget\\packages\\system.threading.ratelimiting\\10.0.15\\system.threading.ratelimiting.10.0.15.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
-      "projectPath": "C:\\Users\\Polat Altan\\Documents\\GitHub\\ATM Cash Planner\\App\\App.csproj",
-      "warningLevel": 1,
-      "filePath": "C:\\Users\\Polat Altan\\Documents\\GitHub\\ATM Cash Planner\\App\\App.csproj",
-      "libraryId": "Microsoft.Bcl.Cryptography",
-      "targetGraphs": [
-        "net11.0-windows"
-      ]
-    }
-  ]
+  "logs": []
 }

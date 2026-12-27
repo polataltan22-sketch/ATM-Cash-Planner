@@ -55,6 +55,8 @@
             label13 = new Label();
             load = new Label();
             viewbutton = new Button();
+            units = new Label();
+            units2 = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
@@ -262,7 +264,7 @@
             button1.Name = "button1";
             button1.Size = new Size(413, 34);
             button1.TabIndex = 3;
-            button1.Text = "Display Results";
+            button1.Text = "Display Result";
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
@@ -273,7 +275,7 @@
             button2.Name = "button2";
             button2.Size = new Size(413, 34);
             button2.TabIndex = 3;
-            button2.Text = "Clear Results";
+            button2.Text = "Clear Result";
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
@@ -336,9 +338,9 @@
             label12.Image = (Image)resources.GetObject("label12.Image");
             label12.Location = new Point(49, 202);
             label12.Name = "label12";
-            label12.Size = new Size(769, 22);
+            label12.Size = new Size(758, 22);
             label12.TabIndex = 0;
-            label12.Text = "Units as provided by the NN5 dataset (currency and scale not stated).";
+            label12.Text = "Units as provided by the NN5 dataset (currency and scale not stated)";
             // 
             // label13
             // 
@@ -376,6 +378,30 @@
             viewbutton.UseVisualStyleBackColor = true;
             viewbutton.Click += viewbutton_Click;
             // 
+            // units
+            // 
+            units.AutoSize = true;
+            units.BackColor = Color.Transparent;
+            units.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            units.ForeColor = SystemColors.Control;
+            units.Image = (Image)resources.GetObject("units.Image");
+            units.Location = new Point(514, 1130);
+            units.Name = "units";
+            units.Size = new Size(0, 33);
+            units.TabIndex = 0;
+            // 
+            // units2
+            // 
+            units2.AutoSize = true;
+            units2.BackColor = Color.Transparent;
+            units2.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            units2.ForeColor = SystemColors.Control;
+            units2.Image = (Image)resources.GetObject("units2.Image");
+            units2.Location = new Point(578, 1186);
+            units2.Name = "units2";
+            units2.Size = new Size(0, 33);
+            units2.TabIndex = 0;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -400,6 +426,8 @@
             Controls.Add(ATMName);
             Controls.Add(label8);
             Controls.Add(load);
+            Controls.Add(units2);
+            Controls.Add(units);
             Controls.Add(cash);
             Controls.Add(label13);
             Controls.Add(label7);
@@ -450,5 +478,7 @@
         private Label label13;
         private Label load;
         private Button viewbutton;
+        private Label units;
+        private Label units2;
     }
 }

@@ -1,5 +1,7 @@
+using Microsoft.Data.SqlClient;
 using Microsoft.VisualBasic;
 using System.Collections;
+using System.Data;
 using System.Globalization;
 using System.IO;
 
@@ -8,6 +10,7 @@ namespace App
     public partial class Form1 : Form
     {
         Dictionary<string, double> forecasts = new Dictionary<string, double>();
+        ForecastRepo forecast = new ForecastRepo();
         List<Month> month = new List<Month>();
         List<Days> day = new List<Days>();
         List<ATM> machine = new List<ATM>();
@@ -22,6 +25,7 @@ namespace App
             setDays();
             setMonths();
             loadForecasts();
+            dbbutton.Hide();
         }
         public void setATM()
         {
@@ -119,7 +123,7 @@ namespace App
             if (comboBox1.SelectedIndex >= 76)
                 a = comboBox1.SelectedIndex + 4;
 
-            foreDate.Text = $"{d + 1:D2}-{m + 1:D2}-1999";
+            foreDate.Text = $"{d + 1:D2}/{m + 1:D2}/1999";
             foreDate.ForeColor = Color.LawnGreen;
 
             foreach (ATM atm in machine)
@@ -133,8 +137,12 @@ namespace App
             if (forecasts.ContainsKey(key))
             {
                 double amount = forecasts[key];
-                cash.Text = $"{amount:F2} units";
-                load.Text = $"{amount * 1.10:F2} units";
+                cash.Text = $"{amount:F2}";
+                units.Text = "units";
+                load.Text = $"{amount * 1.10:F2}";
+                units2.Text = "units";
+                units.ForeColor = Color.LawnGreen;
+                units2.ForeColor = Color.LawnGreen;
                 load.ForeColor = Color.LawnGreen;
                 cash.ForeColor = Color.LawnGreen;
             }
@@ -143,14 +151,21 @@ namespace App
                 cash.Text = "No forecast found";
                 cash.ForeColor = Color.LawnGreen;
             }
+            dbbutton.Show();
         }
-
+        private void clear()
+        {
+            foreDate.Text = string.Empty;
+            ATMName.Text = string.Empty;
+            cash.Text = string.Empty;
+            load.Text = string.Empty;
+            units2.Text = string.Empty;
+            units.Text = string.Empty;
+            dbbutton.Hide();
+        }
         private void button2_Click(object sender, EventArgs e)
         {
-            foreDate.Text = "";
-            ATMName.Text = "";
-            cash.Text = "";
-            load.Text = "";
+            clear();
         }
         public void loadForecasts()
         {
@@ -166,12 +181,59 @@ namespace App
 
         private void dbbutton_Click(object sender, EventArgs e)
         {
-
+            try
+            {
+                forecast.saveForecast(ATMName.Text.Trim(),foreDate.Text.Trim(), 
+                    decimal.Parse(cash.Text.Trim()), decimal.Parse(load.Text.Trim()));
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Failed to save: "+ex.Message,"Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
-
         private void viewbutton_Click(object sender, EventArgs e)
         {
+            try
+            {
+                DataTable table = forecast.GetAllForecasts();
 
+                Form f = new Form();
+                f.Text = "Saved Forecasts";
+                f.Icon = this.Icon;
+                f.ClientSize = new Size(750, 420);
+                f.StartPosition = FormStartPosition.CenterParent;
+                f.FormBorderStyle = FormBorderStyle.FixedDialog;
+                f.MaximizeBox = false;
+                f.MinimizeBox = false;
+                f.ShowInTaskbar = false;
+                f.Font = new Font("SimSun-ExtB", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+
+                DataGridView grid = new DataGridView();
+                grid.Dock = DockStyle.Fill;
+                grid.BackgroundColor = SystemColors.ActiveCaption;
+                grid.AllowUserToAddRows = false;
+                grid.AllowUserToDeleteRows = false;
+                grid.AllowUserToResizeColumns = false;
+                grid.AllowUserToResizeRows = false;
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                grid.BorderStyle = BorderStyle.Fixed3D;
+                grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+                grid.ReadOnly = true;
+                grid.RowHeadersVisible = false;
+                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                grid.MultiSelect = false;
+                grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+                grid.DataSource = table;
+
+                f.Controls.Add(grid);
+                f.ShowDialog(this);
+            }
+            catch(SqlException ex)
+            {
+                MessageBox.Show("Failed to view saved forecasts: " + ex.Message, "Error",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

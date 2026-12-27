@@ -1,3 +1,4 @@
+using Microsoft.VisualBasic;
 using System.Collections;
 
 namespace App
@@ -28,7 +29,7 @@ namespace App
                 }
                 else
                 {
-                    machine.Add(new ATM { ATM_name = $"T{i}" });
+                    machine.Add(new ATM { ATM_name = $"T{i}", ATM_ID = i });
                 }
             }
             foreach (ATM m in machine)
@@ -98,6 +99,43 @@ namespace App
         private void label7_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            int d = comboBox3.SelectedIndex;
+            int m = comboBox2.SelectedIndex;
+            int a = comboBox1.SelectedIndex + 1;
+
+            if (comboBox1.SelectedIndex == 46)
+                a = 48;
+            if (comboBox1.SelectedIndex == 47)
+                a++;
+
+            if (m < 9 && d > 9)
+                foreDate.Text = $"{d + 1}/0{m + 1}/1999";
+            else if(m < 9 && d < 9)
+                foreDate.Text = $"0{d + 1}/0{m + 1}/1999";
+            else if(d < 9 && m > 9)
+                foreDate.Text = $"0{d + 1}/{m + 1}/1999";
+            else
+                foreDate.Text = $"{d + 1}/{m + 1}/1999";
+
+            foreach(ATM atm in machine)
+            {
+                if (atm.ATM_ID == a)
+                {
+                   ATMName.Text = $"{atm.ATM_name}";
+                }
+                    
+            }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            foreDate.Text = "";
+            ATMName.Text = "";
+            cash.Text = "";
         }
     }
 }

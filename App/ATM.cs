@@ -9,5 +9,6 @@ namespace App
     public class ATM
     {
         public string ATM_name { get; set; } = string.Empty;
+        public int ATM_ID { get; set; }
     }
 }

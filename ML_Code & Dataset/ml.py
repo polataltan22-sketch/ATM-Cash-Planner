@@ -64,3 +64,18 @@ print(f"MAE is {mae_rf:.4f}")
 print(f"R2 is {r2_rf:.4f}")
 print(f"RMSE is {rmse_rf:.4f}")
 print(f"Random Forest error: {error_rf:.2f}%")
+
+future = pd.MultiIndex.from_product(
+    [dataset["atm_id"].unique(), pd.date_range("1999-01-01", "1999-12-31")],
+    names=["atm_id", "date"]).to_frame(index=False)
+
+inputs = pd.DataFrame({
+    "atm_id": future["atm_id"],
+    "day_of_week": future["date"].dt.day_name(),
+    "month": future["date"].dt.month,
+    "day": future["date"].dt.day
+})
+
+future["predicted"] = rf.predict(ct.transform(inputs.to_numpy())).round(2)
+future.to_csv("forecasts.csv", index=False, date_format="%d-%m-%Y")
+print(f"Saved {len(future)} forecasts")

@@ -51,6 +51,9 @@
             label10 = new Label();
             label11 = new Label();
             button3 = new Button();
+            label12 = new Label();
+            label13 = new Label();
+            load = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
@@ -143,7 +146,7 @@
             label5.Font = new Font("SimSun-ExtB", 12F, FontStyle.Italic, GraphicsUnit.Point, 0);
             label5.ForeColor = SystemColors.Control;
             label5.Image = (Image)resources.GetObject("label5.Image");
-            label5.Location = new Point(154, 166);
+            label5.Location = new Point(160, 142);
             label5.Name = "label5";
             label5.Size = new Size(535, 24);
             label5.TabIndex = 0;
@@ -208,11 +211,11 @@
             label8.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label8.ForeColor = SystemColors.Control;
             label8.Image = (Image)resources.GetObject("label8.Image");
-            label8.Location = new Point(61, 1053);
+            label8.Location = new Point(54, 1053);
             label8.Name = "label8";
-            label8.Size = new Size(271, 33);
+            label8.Size = new Size(255, 33);
             label8.TabIndex = 0;
-            label8.Text = "Choosen Machine:";
+            label8.Text = "Chosen Machine:";
             // 
             // ATMName
             // 
@@ -233,11 +236,11 @@
             label7.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label7.ForeColor = SystemColors.Control;
             label7.Image = (Image)resources.GetObject("label7.Image");
-            label7.Location = new Point(61, 1157);
+            label7.Location = new Point(54, 1130);
             label7.Name = "label7";
-            label7.Size = new Size(367, 33);
+            label7.Size = new Size(335, 33);
             label7.TabIndex = 0;
-            label7.Text = "Predicted Cash Amount:";
+            label7.Text = "Expected Withdrawal:";
             // 
             // cash
             // 
@@ -246,7 +249,7 @@
             cash.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cash.ForeColor = SystemColors.Control;
             cash.Image = (Image)resources.GetObject("cash.Image");
-            cash.Location = new Point(437, 1157);
+            cash.Location = new Point(395, 1130);
             cash.Name = "cash";
             cash.Size = new Size(0, 33);
             cash.TabIndex = 0;
@@ -308,9 +311,9 @@
             label11.Image = (Image)resources.GetObject("label11.Image");
             label11.Location = new Point(140, 315);
             label11.Name = "label11";
-            label11.Size = new Size(600, 28);
+            label11.Size = new Size(558, 28);
             label11.TabIndex = 0;
-            label11.Text = "*T47 -> T1     T50 -> T11      T79 -> T111";
+            label11.Text = "*T47 = T1     T50 = T11      T79 = T111";
             // 
             // button3
             // 
@@ -322,6 +325,44 @@
             button3.Text = "Save Result To Database";
             button3.UseVisualStyleBackColor = true;
             button3.Click += button3_Click;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.BackColor = Color.Transparent;
+            label12.Font = new Font("SimSun-ExtB", 11F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label12.ForeColor = SystemColors.Control;
+            label12.Image = (Image)resources.GetObject("label12.Image");
+            label12.Location = new Point(49, 202);
+            label12.Name = "label12";
+            label12.Size = new Size(769, 22);
+            label12.TabIndex = 0;
+            label12.Text = "Units as provided by the NN5 dataset (currency and scale not stated).";
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.BackColor = Color.Transparent;
+            label13.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label13.ForeColor = SystemColors.Control;
+            label13.Image = (Image)resources.GetObject("label13.Image");
+            label13.Location = new Point(54, 1186);
+            label13.Name = "label13";
+            label13.Size = new Size(399, 33);
+            label13.TabIndex = 0;
+            label13.Text = "Recommended Load (+%10):";
+            // 
+            // load
+            // 
+            load.AutoSize = true;
+            load.BackColor = Color.Transparent;
+            load.Font = new Font("SimSun-ExtB", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            load.ForeColor = SystemColors.Control;
+            load.Image = (Image)resources.GetObject("load.Image");
+            load.Location = new Point(459, 1186);
+            load.Name = "load";
+            load.Size = new Size(0, 33);
+            load.TabIndex = 0;
             // 
             // Form1
             // 
@@ -338,13 +379,16 @@
             Controls.Add(label3);
             Controls.Add(label11);
             Controls.Add(label10);
+            Controls.Add(label12);
             Controls.Add(label5);
             Controls.Add(label1);
             Controls.Add(label2);
             Controls.Add(foreDate);
             Controls.Add(ATMName);
             Controls.Add(label8);
+            Controls.Add(load);
             Controls.Add(cash);
+            Controls.Add(label13);
             Controls.Add(label7);
             Controls.Add(label9);
             Controls.Add(label6);
@@ -389,5 +433,8 @@
         private Label label10;
         private Label label11;
         private Button button3;
+        private Label label12;
+        private Label label13;
+        private Label load;
     }
 }

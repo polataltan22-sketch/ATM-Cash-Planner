@@ -18,3 +18,4 @@ C:\Users\Polat Altan\Documents\GitHub\ATM Cash Planner\App\obj\Debug\net11.0-win
 C:\Users\Polat Altan\Documents\GitHub\ATM Cash Planner\App\obj\Debug\net11.0-windows\ref\App.dll
 C:\Users\Polat Altan\Documents\GitHub\ATM Cash Planner\App\obj\Debug\net11.0-windows\App.csproj.Up2Date
 C:\Users\Polat Altan\Documents\GitHub\ATM Cash Planner\App\obj\Debug\net11.0-windows\App.Properties.Resources.resources
+C:\Users\Polat Altan\Documents\GitHub\ATM Cash Planner\App\bin\Debug\net11.0-windows\Data\forecast.csv

@@ -48,6 +48,8 @@
             button1 = new Button();
             button2 = new Button();
             label9 = new Label();
+            label10 = new Label();
+            label11 = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
@@ -56,23 +58,23 @@
             // 
             label1.AutoSize = true;
             label1.BackColor = SystemColors.ActiveCaption;
-            label1.Font = new Font("Sans Serif Collection", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            label1.ForeColor = SystemColors.Control;
-            label1.Location = new Point(38, 297);
+            label1.Font = new Font("SimSun-ExtB", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = SystemColors.ActiveCaptionText;
+            label1.Location = new Point(38, 313);
             label1.Name = "label1";
-            label1.Size = new Size(156, 81);
+            label1.Size = new Size(168, 33);
             label1.TabIndex = 0;
-            label1.Text = "ATM  Name";
+            label1.Text = "ATM Name";
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.BackColor = SystemColors.ActiveCaption;
-            label2.Font = new Font("Sans Serif Collection", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            label2.ForeColor = SystemColors.Control;
-            label2.Location = new Point(378, 297);
+            label2.Font = new Font("SimSun-ExtB", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = SystemColors.ActiveCaptionText;
+            label2.Location = new Point(377, 313);
             label2.Name = "label2";
-            label2.Size = new Size(111, 81);
+            label2.Size = new Size(100, 33);
             label2.TabIndex = 0;
             label2.Text = "Month";
             // 
@@ -80,11 +82,11 @@
             // 
             label3.AutoSize = true;
             label3.BackColor = SystemColors.ActiveCaption;
-            label3.Font = new Font("Sans Serif Collection", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            label3.ForeColor = SystemColors.Control;
-            label3.Location = new Point(718, 297);
+            label3.Font = new Font("SimSun-ExtB", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.ForeColor = SystemColors.ActiveCaptionText;
+            label3.Location = new Point(722, 313);
             label3.Name = "label3";
-            label3.Size = new Size(78, 81);
+            label3.Size = new Size(66, 33);
             label3.TabIndex = 0;
             label3.Text = "Day";
             // 
@@ -140,7 +142,7 @@
             label5.Font = new Font("SimSun-ExtB", 12F, FontStyle.Italic, GraphicsUnit.Point, 0);
             label5.ForeColor = SystemColors.Control;
             label5.Image = (Image)resources.GetObject("label5.Image");
-            label5.Location = new Point(162, 175);
+            label5.Location = new Point(163, 129);
             label5.Name = "label5";
             label5.Size = new Size(535, 24);
             label5.TabIndex = 0;
@@ -250,6 +252,7 @@
             // 
             // button1
             // 
+            button1.Font = new Font("SimSun-ExtB", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button1.Location = new Point(24, 753);
             button1.Name = "button1";
             button1.Size = new Size(413, 34);
@@ -260,6 +263,7 @@
             // 
             // button2
             // 
+            button2.Font = new Font("SimSun-ExtB", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button2.Location = new Point(443, 753);
             button2.Name = "button2";
             button2.Size = new Size(413, 34);
@@ -281,6 +285,32 @@
             label9.TabIndex = 0;
             label9.Text = "(DD/MM/YYYY)";
             // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.BackColor = Color.Transparent;
+            label10.Font = new Font("SimSun-ExtB", 12F, FontStyle.Italic | FontStyle.Underline, GraphicsUnit.Point, 0);
+            label10.ForeColor = Color.Maroon;
+            label10.Image = (Image)resources.GetObject("label10.Image");
+            label10.Location = new Point(94, 183);
+            label10.Name = "label10";
+            label10.Size = new Size(694, 24);
+            label10.TabIndex = 0;
+            label10.Text = "*Machine T47, T50 and T79 are not listed (duplicate data)";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.BackColor = Color.Transparent;
+            label11.Font = new Font("SimSun-ExtB", 14F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label11.ForeColor = Color.Maroon;
+            label11.Image = (Image)resources.GetObject("label11.Image");
+            label11.Location = new Point(145, 234);
+            label11.Name = "label11";
+            label11.Size = new Size(600, 28);
+            label11.TabIndex = 0;
+            label11.Text = "*T47 -> T1     T50 -> T11      T79 -> T111";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -293,6 +323,8 @@
             Controls.Add(comboBox2);
             Controls.Add(comboBox1);
             Controls.Add(label3);
+            Controls.Add(label11);
+            Controls.Add(label10);
             Controls.Add(label5);
             Controls.Add(label1);
             Controls.Add(label2);
@@ -341,5 +373,7 @@
         private Button button1;
         private Button button2;
         private Label label9;
+        private Label label10;
+        private Label label11;
     }
 }

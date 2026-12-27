@@ -107,10 +107,12 @@ namespace App
             int m = comboBox2.SelectedIndex;
             int a = comboBox1.SelectedIndex + 1;
 
-            if (comboBox1.SelectedIndex == 46)
-                a = 48;
-            if (comboBox1.SelectedIndex == 47)
-                a++;
+            if (comboBox1.SelectedIndex >= 46 && comboBox1.SelectedIndex <= 47)
+                a = comboBox1.SelectedIndex + 2;
+            if (comboBox1.SelectedIndex >= 48 && comboBox1.SelectedIndex <= 76)
+                a = comboBox1.SelectedIndex + 3;
+            if (comboBox1.SelectedIndex >= 76)
+                a = comboBox1.SelectedIndex + 4;
 
             if (m < 9 && d > 9)
                 foreDate.Text = $"{d + 1}/0{m + 1}/1999";

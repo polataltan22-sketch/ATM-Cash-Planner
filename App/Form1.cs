@@ -152,11 +152,6 @@ namespace App
             cash.Text = "";
             load.Text = "";
         }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-
-        }
         public void loadForecasts()
         {
             string path = Path.Combine(Application.StartupPath, "Data", "forecast.csv");
@@ -167,6 +162,16 @@ namespace App
                 string[] p = lines[i].Split(',');
                 forecasts[p[0] + "|" + p[1]] = double.Parse(p[2], CultureInfo.InvariantCulture);
             }
+        }
+
+        private void dbbutton_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void viewbutton_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

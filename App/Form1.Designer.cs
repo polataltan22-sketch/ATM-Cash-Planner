@@ -50,10 +50,11 @@
             label9 = new Label();
             label10 = new Label();
             label11 = new Label();
-            button3 = new Button();
+            dbbutton = new Button();
             label12 = new Label();
             label13 = new Label();
             load = new Label();
+            viewbutton = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
@@ -315,22 +316,22 @@
             label11.TabIndex = 0;
             label11.Text = "*T47 = T1     T50 = T11      T79 = T111";
             // 
-            // button3
+            // dbbutton
             // 
-            button3.Font = new Font("SimSun-ExtB", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.Location = new Point(24, 796);
-            button3.Name = "button3";
-            button3.Size = new Size(832, 34);
-            button3.TabIndex = 3;
-            button3.Text = "Save Result To Database";
-            button3.UseVisualStyleBackColor = true;
-            button3.Click += button3_Click;
+            dbbutton.Font = new Font("SimSun-ExtB", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dbbutton.Location = new Point(24, 796);
+            dbbutton.Name = "dbbutton";
+            dbbutton.Size = new Size(413, 34);
+            dbbutton.TabIndex = 3;
+            dbbutton.Text = "Save Result To Database";
+            dbbutton.UseVisualStyleBackColor = true;
+            dbbutton.Click += dbbutton_Click;
             // 
             // label12
             // 
             label12.AutoSize = true;
             label12.BackColor = Color.Transparent;
-            label12.Font = new Font("SimSun-ExtB", 11F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label12.Font = new Font("SimSun-ExtB", 11F, FontStyle.Italic | FontStyle.Underline, GraphicsUnit.Point, 0);
             label12.ForeColor = SystemColors.Control;
             label12.Image = (Image)resources.GetObject("label12.Image");
             label12.Location = new Point(49, 202);
@@ -364,6 +365,17 @@
             load.Size = new Size(0, 33);
             load.TabIndex = 0;
             // 
+            // viewbutton
+            // 
+            viewbutton.Font = new Font("SimSun-ExtB", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            viewbutton.Location = new Point(443, 796);
+            viewbutton.Name = "viewbutton";
+            viewbutton.Size = new Size(413, 34);
+            viewbutton.TabIndex = 3;
+            viewbutton.Text = "Display Saved Results";
+            viewbutton.UseVisualStyleBackColor = true;
+            viewbutton.Click += viewbutton_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -371,7 +383,8 @@
             BackColor = SystemColors.ActiveCaption;
             ClientSize = new Size(878, 1310);
             Controls.Add(button2);
-            Controls.Add(button3);
+            Controls.Add(viewbutton);
+            Controls.Add(dbbutton);
             Controls.Add(button1);
             Controls.Add(comboBox3);
             Controls.Add(comboBox2);
@@ -432,9 +445,10 @@
         private Label label9;
         private Label label10;
         private Label label11;
-        private Button button3;
+        private Button dbbutton;
         private Label label12;
         private Label label13;
         private Label load;
+        private Button viewbutton;
     }
 }
